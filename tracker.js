@@ -1,4 +1,4 @@
-import { Holistic } from 'holistic';
+import Holistic from 'holistic';
 import { drawConnectors, drawLandmarks } from 'drawing-utils';
 import { config } from './config.js';
 

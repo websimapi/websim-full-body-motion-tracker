@@ -33,11 +33,15 @@
     }
     </script>
     <script>
-        // Add global reference to Camera class
+        // Add global references to Mediapipe classes
         let Camera;
-        // Load camera utils and extract Camera constructor
+        let Holistic;
+        // Load modules and extract constructors
         import('camera-utils').then(module => {
             Camera = module.Camera || window.Camera;
+        });
+        import('holistic').then(module => {
+            Holistic = module.Holistic || window.Holistic;
         });
     </script>
     <script src="config.js" type="module"></script>
