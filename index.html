@@ -32,6 +32,14 @@
         }
     }
     </script>
+    <script>
+        // Add global reference to Camera class
+        let Camera;
+        // Load camera utils and extract Camera constructor
+        import('camera-utils').then(module => {
+            Camera = module.Camera || window.Camera;
+        });
+    </script>
     <script src="config.js" type="module"></script>
     <script src="scene.js" type="module"></script>
     <script src="tracker.js" type="module"></script>

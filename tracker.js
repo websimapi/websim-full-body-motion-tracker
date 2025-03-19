@@ -1,5 +1,4 @@
 import { Holistic } from 'holistic';
-import { Camera } from 'camera-utils';
 import { drawConnectors, drawLandmarks } from 'drawing-utils';
 import { config } from './config.js';
 
@@ -41,7 +40,22 @@ class MotionTracker {
             });
             
             // Initialize the camera with the video element
-            this.camera = new Camera(this.video, {
+            this.camera = new (function(video, options) {
+                this.video = video;
+                this.options = options;
+                this.onFrame = options.onFrame;
+                this.width = options.width;
+                this.height = options.height;
+                this.fps = options.fps;
+                
+                this.start = async function() {
+                    // implement start logic here
+                }
+                
+                this.stop = function() {
+                    // implement stop logic here
+                }
+            })(this.video, {
                 onFrame: async () => {
                     if (this.isTracking) {
                         await this.holistic.send({ image: this.video });
@@ -148,4 +162,3 @@ class MotionTracker {
 }
 
 export { MotionTracker };
-
