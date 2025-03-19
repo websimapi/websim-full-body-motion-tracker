@@ -1,4 +1,4 @@
-import Holistic from 'holistic';
+import { Holistic } from 'holistic';
 import { drawConnectors, drawLandmarks } from 'drawing-utils';
 import { config } from './config.js';
 
@@ -19,7 +19,7 @@ class MotionTracker {
     async initialize() {
         try {
             // Initialize the Holistic model
-            this.holistic = new Holistic({
+            this.holistic = new window.Holistic({
                 locateFile: (file) => {
                     return `https://cdn.jsdelivr.net/npm/@mediapipe/holistic@0.5.1635989137/${file}`;
                 }
@@ -119,25 +119,25 @@ class MotionTracker {
         
         // Draw face landmarks
         if (this.results.faceLandmarks) {
-            drawConnectors(this.ctx, this.results.faceLandmarks, Holistic.FACEMESH_TESSELATION, 
+            drawConnectors(this.ctx, this.results.faceLandmarks, window.Holistic.FACEMESH_TESSELATION, 
                 { color: '#C0C0C070', lineWidth: 1 });
-            drawConnectors(this.ctx, this.results.faceLandmarks, Holistic.FACEMESH_RIGHT_EYE, 
+            drawConnectors(this.ctx, this.results.faceLandmarks, window.Holistic.FACEMESH_RIGHT_EYE, 
                 { color: '#30FF30', lineWidth: 1 });
-            drawConnectors(this.ctx, this.results.faceLandmarks, Holistic.FACEMESH_LEFT_EYE, 
+            drawConnectors(this.ctx, this.results.faceLandmarks, window.Holistic.FACEMESH_LEFT_EYE, 
                 { color: '#30FF30', lineWidth: 1 });
-            drawConnectors(this.ctx, this.results.faceLandmarks, Holistic.FACEMESH_RIGHT_EYEBROW, 
+            drawConnectors(this.ctx, this.results.faceLandmarks, window.Holistic.FACEMESH_RIGHT_EYEBROW, 
                 { color: '#30FF30', lineWidth: 1 });
-            drawConnectors(this.ctx, this.results.faceLandmarks, Holistic.FACEMESH_LEFT_EYEBROW, 
+            drawConnectors(this.ctx, this.results.faceLandmarks, window.Holistic.FACEMESH_LEFT_EYEBROW, 
                 { color: '#30FF30', lineWidth: 1 });
-            drawConnectors(this.ctx, this.results.faceLandmarks, Holistic.FACEMESH_FACE_OVAL, 
+            drawConnectors(this.ctx, this.results.faceLandmarks, window.Holistic.FACEMESH_FACE_OVAL, 
                 { color: '#E0E0E0', lineWidth: 2 });
-            drawConnectors(this.ctx, this.results.faceLandmarks, Holistic.FACEMESH_LIPS, 
+            drawConnectors(this.ctx, this.results.faceLandmarks, window.Holistic.FACEMESH_LIPS, 
                 { color: '#E0E0E0', lineWidth: 1 });
         }
         
         // Draw pose landmarks
         if (this.results.poseLandmarks) {
-            drawConnectors(this.ctx, this.results.poseLandmarks, Holistic.POSE_CONNECTIONS,
+            drawConnectors(this.ctx, this.results.poseLandmarks, window.Holistic.POSE_CONNECTIONS,
                 { color: '#FFA500', lineWidth: 2 });
             drawLandmarks(this.ctx, this.results.poseLandmarks,
                 { color: '#FF0000', lineWidth: 1, radius: 2 });
@@ -145,13 +145,13 @@ class MotionTracker {
         
         // Draw hand landmarks
         if (this.results.leftHandLandmarks) {
-            drawConnectors(this.ctx, this.results.leftHandLandmarks, Holistic.HAND_CONNECTIONS,
+            drawConnectors(this.ctx, this.results.leftHandLandmarks, window.Holistic.HAND_CONNECTIONS,
                 { color: '#2196F3', lineWidth: 2 });
             drawLandmarks(this.ctx, this.results.leftHandLandmarks,
                 { color: '#9999FF', fillColor: '#3377FF', lineWidth: 1, radius: 3 });
         }
         if (this.results.rightHandLandmarks) {
-            drawConnectors(this.ctx, this.results.rightHandLandmarks, Holistic.HAND_CONNECTIONS,
+            drawConnectors(this.ctx, this.results.rightHandLandmarks, window.Holistic.HAND_CONNECTIONS,
                 { color: '#F44336', lineWidth: 2 });
             drawLandmarks(this.ctx, this.results.rightHandLandmarks,
                 { color: '#FF9999', fillColor: '#FF3333', lineWidth: 1, radius: 3 });

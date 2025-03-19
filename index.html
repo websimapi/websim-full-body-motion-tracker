@@ -34,14 +34,14 @@
     </script>
     <script>
         // Add global references to Mediapipe classes
-        let Camera;
-        let Holistic;
-        // Load modules and extract constructors
+        window.Camera = null;
+        window.Holistic = null;
+        // Load modules and store constructors globally
         import('camera-utils').then(module => {
-            Camera = module.Camera || window.Camera;
+            window.Camera = module.Camera;
         });
         import('holistic').then(module => {
-            Holistic = module.Holistic || window.Holistic;
+            window.Holistic = module.Holistic;
         });
     </script>
     <script src="config.js" type="module"></script>
